@@ -17,7 +17,7 @@ const FOCUS_AREAS = [
   {
     title: 'D2C & E-Commerce',  
     desc: 'Direct-to-consumer brands disrupting traditional retail.',
-    image: '/images/focus-ecommerce.png'
+    image: '/images/focus-ecommerce.jpg'
   },
   {
     title: 'Impact & Sustainability',
@@ -117,9 +117,9 @@ export default function Home() {
                   src="/images/BD_group.png"
                   alt="Billennium Divas Fund Event - Women Entrepreneurs"
                   fill
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 200vw, 45vw"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
                   className={styles.heroImage}
-                  priority
+                  preload
                 />
               </div>
             </div>

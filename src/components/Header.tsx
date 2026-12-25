@@ -107,7 +107,7 @@ export default function Header() {
               width={120}
               height={60}
               className={styles.logoImg}
-              priority
+              preload
             />
           </Link>
 

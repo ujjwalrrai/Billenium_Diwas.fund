@@ -21,10 +21,11 @@
 
 .galleryRow {
   display: flex;
+  width: max-content; /* so -33.333% is exactly one copy of the photos */
   gap: 16px;
+  padding-right: 16px;
   will-change: transform;
-  animation: scrollRow 40s linear infinite;
-  transition: transform 0.1s ease-out;
+  animation: scrollRow 150s linear infinite;
 }
 
 @keyframes scrollRow {
@@ -88,7 +89,8 @@
 
   .galleryRow {
     gap: 14px;
-    animation: scrollRow 30s linear infinite; /* Faster - was 50s */
+    padding-right: 14px;
+    animation: scrollRow 90s linear infinite;
   }
 
   .galleryItem {
@@ -112,7 +114,8 @@
 
   .galleryRow {
     gap: 12px;
-    animation: scrollRow 35s linear infinite; /* Faster - was 60s */
+    padding-right: 12px;
+    animation: scrollRow 90s linear infinite;
   }
 
   .galleryItem {
@@ -142,7 +145,8 @@
 
   .galleryRow {
     gap: 10px;
-    animation: scrollRow 40s linear infinite; /* Faster - was 70s */
+    padding-right: 10px;
+    animation: scrollRow 90s linear infinite;
   }
 
   .galleryItem {
@@ -165,6 +169,7 @@
 
   .galleryRow {
     gap: 8px;
+    padding-right: 8px;
   }
 
   .galleryItem {
@@ -182,6 +187,3 @@
   }
 }
 
-/* Disable parallax scroll effect on mobile for better performance */
-/* NOTE: Do NOT override transform here — it would kill the CSS scroll animation.
-   The JS parallax is already skipped on mobile in TiltedGallery.tsx. */

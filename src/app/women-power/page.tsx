@@ -14,7 +14,9 @@ async function getGalleryImages() {
     const supabase = createAdminClient();
     
     // List all buckets to find Gallery bucket
-    const { data: buckets } = await supabase.storage.listBuckets();
+    const { data: buckets, error: bucketsError } = await supabase.storage.listBuckets();
+    if (bucketsError) throw bucketsError;
+
     const galleryBucket = buckets?.find(b => b.name.toLowerCase() === 'gallery');
     
     if (!galleryBucket) {
@@ -32,8 +34,7 @@ async function getGalleryImages() {
       });
     
     if (error) {
-      console.error('Failed to fetch gallery images:', error);
-      return [];
+      throw error;
     }
     
     // Filter only image files
@@ -57,6 +58,11 @@ async function getGalleryImages() {
     return images;
   } catch (error) {
     console.error('Error fetching gallery images:', error);
+    // On a live-site refresh, rethrow so Next.js keeps serving the last good page
+    // instead of caching an empty gallery. Builds and dev still render without photos.
+    if (process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build') {
+      throw error;
+    }
     return [];
   }
 }

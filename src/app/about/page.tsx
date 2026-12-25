@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import PageHero from '@/components/PageHero';
 import MediaStrip from '@/components/MediaStrip';
 import PartnerLogo from './PartnerLogo';
@@ -112,9 +113,11 @@ export default function AboutPage() {
 
             {/* Image placeholder — replace src with your image path */}
             <div className={styles.fundImageWrapper} data-aos="fade-up" data-aos-delay="150">
-              <img
+              <Image
                 src="/images/about/fund-hero1.png"
                 alt="Billennium Divas Fund"
+                width={499}
+                height={499}
                 className={styles.fundImage}
               />
             </div>
@@ -134,10 +137,15 @@ export default function AboutPage() {
       <div className={styles.storyPhoto} data-aos="fade-up" data-aos-delay="150">
         <div
           className={styles.storyPhotoImg}
-          style={{ backgroundImage: 'url(/images/BD_launch.png), linear-gradient(135deg, #ec4899, #a855f7)' }}
-          role="img"
-          aria-label="Billennium Divas team"
-        />
+        >
+          <Image
+            src="/images/BD_launch.png"
+            alt="Billennium Divas team"
+            fill
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className={styles.photoImg}
+          />
+        </div>
       </div>
 
       <div className={styles.timeline} data-aos="fade-up">
@@ -212,10 +220,9 @@ export default function AboutPage() {
               <div className={styles.boardCard} key={p.name} data-aos="fade-up" data-aos-delay={i * 100}>
                 <div
                   className={styles.photoPortrait}
-                  style={{ backgroundImage: `url(${p.image}), linear-gradient(135deg, #ec4899, #a855f7)` }}
-                  role="img"
-                  aria-label={p.name}
-                />
+                >
+                  <Image src={p.image} alt={p.name} fill sizes="220px" className={styles.photoImg} />
+                </div>
                 <div className={styles.boardName}>{p.name}</div>
                 <div className={styles.boardRole}>{p.role}</div>
               </div>
@@ -236,10 +243,9 @@ export default function AboutPage() {
               <div className={styles.advisorCard} key={p.name} data-aos="fade-up" data-aos-delay={i * 60}>
                 <div
                   className={styles.photoCircle}
-                  style={{ backgroundImage: `url(${p.image}), linear-gradient(135deg, #ec4899, #a855f7)` }}
-                  role="img"
-                  aria-label={p.name}
-                />
+                >
+                  <Image src={p.image} alt={p.name} fill sizes="168px" className={styles.photoImg} />
+                </div>
                 <div className={styles.advisorName}>{p.name}</div>
                 <div className={styles.advisorTag}>Advisory Board Member</div>
               </div>

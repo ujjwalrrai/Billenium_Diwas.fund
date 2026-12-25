@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import styles from './about.module.css';
 
 export default function PartnerLogo({ name, src }: { name: string; src: string }) {
@@ -15,12 +16,13 @@ export default function PartnerLogo({ name, src }: { name: string; src: string }
   }
 
   return (
-    <img
+    <Image
       src={src}
       alt={name}
       className={styles.partnerLogoImg}
       onError={() => setErrored(true)}
-      loading="lazy"
+      width={190}
+      height={100}
     />
   );
 }
